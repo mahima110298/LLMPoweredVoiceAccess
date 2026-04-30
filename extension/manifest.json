@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "LLM Voice Access (Thesis Prototype)",
+  "version": "0.1.0",
+  "description": "Intent-based voice control for the open web. Research prototype.",
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "options_ui": { "page": "permissions.html", "open_in_tab": true },
+  "host_permissions": ["<all_urls>"],
+  "action": { "default_popup": "popup.html", "default_title": "Voice Access" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["overlay.css", "permissions.html"], "matches": ["<all_urls>"] }
+  ]
+}

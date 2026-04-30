@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VoiceAccessTrialResult",
+  "type": "object",
+  "required": ["trial_id", "task_id", "system", "tier", "started_at", "ended_at", "success"],
+  "properties": {
+    "trial_id": { "type": "string" },
+    "task_id": { "type": "string" },
+    "system": { "enum": ["llm_prototype", "dragon", "macos_voice_control", "windows_voice_access"] },
+    "tier": { "enum": ["single_action", "multi_action", "planning"] },
+    "started_at": { "type": "string", "format": "date-time" },
+    "ended_at": { "type": "string", "format": "date-time" },
+    "success": { "type": "boolean" },
+    "completion_time_ms": { "type": "integer" },
+    "commands_issued": { "type": "integer" },
+    "recovery_attempts": { "type": "integer" },
+    "fallback_to_mousegrid": { "type": "boolean" },
+    "failure_mode": {
+      "type": "string",
+      "enum": [
+        "label_in_name_mismatch",
+        "modal_focus_trap",
+        "live_region_miss",
+        "dynamic_content_stale_grammar",
+        "asr_error",
+        "planner_misintent",
+        "verifier_false_ok",
+        "verifier_false_retry",
+        "captcha_or_authwall",
+        "other"
+      ]
+    },
+    "language": { "type": "string", "default": "en-US" },
+    "notes": { "type": "string" }
+  }
+}

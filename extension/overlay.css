@@ -1,0 +1,5 @@
+.lva-highlight {
+  outline: 3px solid #1a73e8 !important;
+  outline-offset: 2px !important;
+  transition: outline-color 200ms;
+}

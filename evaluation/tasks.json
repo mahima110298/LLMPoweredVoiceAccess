@@ -1,0 +1,96 @@
+{
+  "version": "0.1",
+  "tiers": {
+    "single_action": [
+      {
+        "id": "S01",
+        "site": "wikipedia.org",
+        "url": "https://www.wikipedia.org/",
+        "utterance": "Click the search button.",
+        "success_criterion": "Search input is focused or search results page loaded.",
+        "probes": ["label_in_name"]
+      },
+      {
+        "id": "S02",
+        "site": "amazon.com",
+        "url": "https://www.amazon.com/",
+        "utterance": "Open the cart.",
+        "success_criterion": "URL contains /cart or cart heading visible.",
+        "probes": ["label_in_name", "icon_only_button"]
+      },
+      {
+        "id": "S03",
+        "site": "nytimes.com",
+        "url": "https://www.nytimes.com/",
+        "utterance": "Dismiss the cookie banner.",
+        "success_criterion": "Banner element removed from DOM.",
+        "probes": ["modal_focus_trap"]
+      }
+    ],
+    "multi_action": [
+      {
+        "id": "M01",
+        "site": "amazon.com",
+        "url": "https://www.amazon.com/",
+        "utterance": "Search for noise cancelling headphones and open the first result.",
+        "success_criterion": "Product detail page loaded.",
+        "probes": ["live_region_results", "dynamic_listing"]
+      },
+      {
+        "id": "M02",
+        "site": "gmail.com",
+        "url": "https://mail.google.com/",
+        "utterance": "Open the most recent email and reply with 'Got it, thanks.'",
+        "success_criterion": "Reply draft contains the text and Send button is enabled.",
+        "probes": ["modal_focus_trap", "rich_text_editor"]
+      },
+      {
+        "id": "M03",
+        "site": "google.com/maps",
+        "url": "https://www.google.com/maps",
+        "utterance": "Find coffee shops near me and show the directions to the first one.",
+        "success_criterion": "Directions panel visible with a route to result 1.",
+        "probes": ["dynamic_listing", "live_region_results"]
+      }
+    ],
+    "planning": [
+      {
+        "id": "P01",
+        "site": "kayak.com",
+        "url": "https://www.kayak.com/flights",
+        "utterance": "Find the cheapest non-stop flight from Boston to Delhi next Tuesday after 5 pm.",
+        "success_criterion": "Results filtered to non-stop, sorted by price, departure after 17:00 next Tuesday.",
+        "probes": ["multi_step_planning", "filter_combination", "dynamic_listing"]
+      },
+      {
+        "id": "P02",
+        "site": "amazon.com",
+        "url": "https://www.amazon.com/",
+        "utterance": "Add the cheapest blue cotton t-shirt in size medium to my cart.",
+        "success_criterion": "Cart contains a size-M blue cotton tee priced at the cheapest available filter result.",
+        "probes": ["multi_step_planning", "facet_filters", "variant_picker"]
+      },
+      {
+        "id": "P03",
+        "site": "healthcare.gov",
+        "url": "https://www.healthcare.gov/",
+        "utterance": "Start an application for marketplace coverage in California for a single adult.",
+        "success_criterion": "Application page reached with state=CA and household=1 selected.",
+        "probes": ["multi_step_planning", "form_branching"]
+      }
+    ]
+  },
+  "probes_glossary": {
+    "label_in_name": "WCAG 2.5.3 — visible text differs from accessible name.",
+    "icon_only_button": "Button has no visible text; only an icon and aria-label.",
+    "modal_focus_trap": "A dialog/modal limits focus to its subtree.",
+    "live_region_results": "Results announced via aria-live; not in initial DOM.",
+    "dynamic_listing": "List items inserted/removed without page nav.",
+    "rich_text_editor": "Contenteditable surface, not a plain textbox.",
+    "multi_step_planning": "Goal requires decomposition into ordered subtasks.",
+    "filter_combination": "Multiple facets must be set in correct order.",
+    "facet_filters": "Sidebar/checkbox filter UI.",
+    "variant_picker": "Size/color/style selectors before add-to-cart.",
+    "form_branching": "Form fields appear conditionally on prior answers."
+  }
+}

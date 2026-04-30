@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Voice Access</title>
+    <style>
+      body { font: 14px system-ui; width: 320px; padding: 12px; }
+      button { width: 100%; padding: 12px; font-size: 16px; border-radius: 8px; border: 0; background: #1a73e8; color: white; cursor: pointer; }
+      button.recording { background: #d93025; }
+      #status { margin-top: 10px; min-height: 60px; white-space: pre-wrap; }
+      #log { margin-top: 10px; max-height: 240px; overflow: auto; font-family: ui-monospace, monospace; font-size: 11px; background: #f4f4f4; padding: 8px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <button id="mic">Hold to speak</button>
+    <div id="status">Idle.</div>
+    <div id="log"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>
